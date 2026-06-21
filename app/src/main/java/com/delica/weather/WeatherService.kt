@@ -115,14 +115,20 @@ class WeatherService : Service() {
             .setConnectable(true)
             .build()
 
+        // Main ad packet: service UUID only (128-bit UUID + name overflows 31-byte limit)
         val data = AdvertiseData.Builder()
-            .setIncludeDeviceName(true)
+            .setIncludeDeviceName(false)
             .addServiceUuid(android.os.ParcelUuid(SERVICE_UUID))
+            .build()
+
+        // Scan response carries the name so ESP32 can find "DelicaWeather"
+        val scanResponse = AdvertiseData.Builder()
+            .setIncludeDeviceName(true)
             .build()
 
         bm.adapter?.name = "DelicaWeather"
 
-        advertiser?.startAdvertising(settings, data, object : AdvertiseCallback() {
+        advertiser?.startAdvertising(settings, data, scanResponse, object : AdvertiseCallback() {
             override fun onStartSuccess(s: AdvertiseSettings?) { Log.d(TAG, "BLE advertising started") }
             override fun onStartFailure(errorCode: Int) {
                 Log.e(TAG, "BLE advertising failed: $errorCode")
