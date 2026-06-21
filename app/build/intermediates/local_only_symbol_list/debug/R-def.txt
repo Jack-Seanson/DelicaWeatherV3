@@ -1,7 +1,0 @@
-R_DEF: Internal format may change without notice
-local
-id tvLocation
-id tvStatus
-id tvTemp
-layout activity_main
-string app_name

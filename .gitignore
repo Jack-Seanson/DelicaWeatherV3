@@ -1,0 +1,18 @@
+# Build outputs
+/build/
+app/build/
+
+# Gradle
+.gradle/
+local.properties
+gradle/wrapper/gradle-wrapper.jar
+gradlew
+gradlew.bat
+
+# Android Studio
+.idea/
+*.iml
+
+# Signing
+*.jks
+*.keystore

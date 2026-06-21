@@ -1,3 +1,0 @@
-/Users/seansjac/Desktop/DelicaWeather/app/src/main/java/com/delica/weather/MainActivity.kt
-/Users/seansjac/Desktop/DelicaWeather/app/src/main/java/com/delica/weather/WeatherService.kt
-/Users/seansjac/Desktop/DelicaWeather/app/src/main/java/com/delica/weather/WeatherUpdateReceiver.kt
