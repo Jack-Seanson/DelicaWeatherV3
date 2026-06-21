@@ -1,9 +1,9 @@
 package com.delica.weather
 
 /**
- * Simple singleton callback from WeatherService → MainActivity UI.
- * Not a broadcast receiver — just a static lambda reference.
+ * Simple singleton callbacks from WeatherService → MainActivity UI.
  */
 object WeatherUpdateReceiver {
     var listener: ((tempStr: String, location: String) -> Unit)? = null
+    var statusListener: ((status: String) -> Unit)? = null
 }

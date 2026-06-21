@@ -15,55 +15,30 @@ class MainActivity : AppCompatActivity() {
     private lateinit var tvStatus: TextView
     private lateinit var tvTemp: TextView
     private lateinit var tvLocation: TextView
-    private lateinit var etApiKey: EditText
-    private lateinit var etCity: EditText
-    private lateinit var btnSave: Button
-    private lateinit var switchCelsius: Switch
-
-    private val prefs by lazy { getSharedPreferences("delica", MODE_PRIVATE) }
 
     private val permLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
     ) { results ->
         if (results.values.all { it }) startWeatherService()
-        else tvStatus.text = "⚠️ Permissions denied — BLE won't work"
+        else tvStatus.text = "⚠️ Permissions denied — grant all permissions and reopen the app"
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        tvStatus    = findViewById(R.id.tvStatus)
-        tvTemp      = findViewById(R.id.tvTemp)
-        tvLocation  = findViewById(R.id.tvLocation)
-        etApiKey    = findViewById(R.id.etApiKey)
-        etCity      = findViewById(R.id.etCity)
-        btnSave     = findViewById(R.id.btnSave)
-        switchCelsius = findViewById(R.id.switchCelsius)
+        tvStatus   = findViewById(R.id.tvStatus)
+        tvTemp     = findViewById(R.id.tvTemp)
+        tvLocation = findViewById(R.id.tvLocation)
 
-        // Pre-fill saved settings
-        etApiKey.setText(prefs.getString("api_key", ""))
-        etCity.setText(prefs.getString("city", ""))
-        switchCelsius.isChecked = prefs.getBoolean("celsius", false)
-
-        btnSave.setOnClickListener {
-            prefs.edit()
-                .putString("api_key", etApiKey.text.toString().trim())
-                .putString("city", etCity.text.toString().trim())
-                .putBoolean("celsius", switchCelsius.isChecked)
-                .apply()
-            tvStatus.text = "✅ Settings saved — restarting service..."
-            stopWeatherService()
-            requestPermsAndStart()
-        }
-
-        // Observe broadcast from service
         WeatherUpdateReceiver.listener = { tempStr, location ->
             runOnUiThread {
                 tvTemp.text = tempStr
                 tvLocation.text = location
-                tvStatus.text = "📡 Broadcasting via BLE"
             }
+        }
+        WeatherUpdateReceiver.statusListener = { status ->
+            runOnUiThread { tvStatus.text = status }
         }
 
         requestPermsAndStart()
@@ -102,12 +77,9 @@ class MainActivity : AppCompatActivity() {
         tvStatus.text = "🔄 Service starting..."
     }
 
-    private fun stopWeatherService() {
-        stopService(Intent(this, WeatherService::class.java))
-    }
-
     override fun onDestroy() {
         super.onDestroy()
         WeatherUpdateReceiver.listener = null
+        WeatherUpdateReceiver.statusListener = null
     }
 }
