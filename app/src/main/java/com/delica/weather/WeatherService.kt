@@ -123,7 +123,7 @@ class WeatherService : Service() {
         bm.adapter?.name = "DelicaWeather"
 
         advertiser?.startAdvertising(settings, data, object : AdvertiseCallback() {
-            override fun onStartSuccess(s: AdvertiseSettings?) = Log.d(TAG, "BLE advertising started")
+            override fun onStartSuccess(s: AdvertiseSettings?) { Log.d(TAG, "BLE advertising started") }
             override fun onStartFailure(errorCode: Int) {
                 Log.e(TAG, "BLE advertising failed: $errorCode")
                 updateNotification("⚠️ BLE advertising failed ($errorCode)")
